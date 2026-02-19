@@ -2,156 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <title>Lavanya Yeddu | Portfolio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lavanya Yaddu | Portfolio</title>
-    <style>
-        /* Reset some default styles */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            background: #f4f6f9;
-            color: #333;
-            scroll-behavior: smooth;
-        }
-
-        header {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-            position: relative;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            animation: fadeInDown 1s;
-        }
-
-        header p {
-            font-size: 1.2rem;
-            margin-top: 10px;
-            animation: fadeInUp 1s;
-        }
-
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-50px);}
-            to { opacity: 1; transform: translateY(0);}
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(50px);}
-            to { opacity: 1; transform: translateY(0);}
-        }
-
-        nav {
-            display: flex;
-            justify-content: center;
-            background: #34495e;
-            padding: 10px 0;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 10px 15px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #ffeb3b;
-            transform: scale(1.1);
-        }
-
-        section {
-            padding: 50px 20px;
-            max-width: 900px;
-            margin: auto;
-            margin-bottom: 30px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            opacity: 0;
-            transform: translateY(50px);
-            animation: fadeInSection 1s forwards;
-        }
-
-        section:nth-of-type(1) { animation-delay: 0.2s; }
-        section:nth-of-type(2) { animation-delay: 0.4s; }
-        section:nth-of-type(3) { animation-delay: 0.6s; }
-        section:nth-of-type(4) { animation-delay: 0.8s; }
-        section:nth-of-type(5) { animation-delay: 1s; }
-
-        @keyframes fadeInSection {
-            to { opacity: 1; transform: translateY(0);}
-        }
-
-        h2 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-        }
-
-        ul {
-            line-height: 1.8;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #2c3e50;
-            color: white;
-        }
-
-        /* Contact Form */
-        form {
-            display: flex;
-            flex-direction: column;
-        }
-
-        form input, form textarea {
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            font-size: 1rem;
-        }
-
-        form button {
-            padding: 10px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        form button:hover {
-            background: #764ba2;
-        }
-
-        /* Responsive */
-        @media(max-width: 600px) {
-            nav {
-                flex-direction: column;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <!-- HEADER -->
 <header>
-    <h1>Lavanya Yaddu</h1>
-    <p>B.Tech CSE Student | Web Developer</p>
+    <div class="header-container">
+        <div class="profile-text">
+            <h1>Lavanya Yeddu</h1>
+            <p>B.Tech CSE Student | Web Developer</p>
+        </div>
+        <div class="profile-image">
+            <img src="photo.png" alt="Lavanya Photo">
+        </div>
+    </div>
 </header>
 
 <!-- NAVIGATION -->
@@ -166,7 +33,11 @@
 <!-- ABOUT -->
 <section id="about">
     <h2>About Me</h2>
-    <p>Motivated Computer Science student interested in Web Development. Passionate about creating responsive and interactive web applications. Strong teamwork and self-motivated skills.</p>
+    <p>
+        Motivated Computer Science student interested in Web Development.
+        Passionate about creating responsive and interactive web applications.
+        Strong teamwork and self-motivated skills.
+    </p>
 </section>
 
 <!-- EDUCATION -->
@@ -201,19 +72,23 @@
 <section id="projects">
     <h2>Projects</h2>
     <h3>Sleeping Quest System (Internship)</h3>
-    <p>Developed a full-stack web application using HTML, CSS, JavaScript, and Database integration. Designed responsive front-end and implemented backend logic.</p>
+    <p>
+        Developed a full-stack web application using HTML, CSS, JavaScript,
+        and Database integration. Designed responsive front-end and
+        implemented backend logic.
+    </p>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
     <h2>Contact Me</h2>
-    <form id="contactForm" onsubmit="submitForm(event)">
+    <form id="contactForm">
         <input type="text" placeholder="Your Name" required>
         <input type="email" placeholder="Your Email" required>
         <textarea placeholder="Your Message" rows="5" required></textarea>
         <button type="submit">Send Message</button>
     </form>
-    <p id="formMessage" style="color:green; font-weight:bold;"></p>
+    <p id="formMessage"></p>
 </section>
 
 <!-- FOOTER -->
@@ -221,16 +96,6 @@
     <p>© 2026 Lavanya Yaddu | Portfolio Website</p>
 </footer>
 
-<!-- JS for Contact Form -->
-<script>
-function submitForm(event) {
-    event.preventDefault();
-    const message = document.getElementById("formMessage");
-    message.textContent = "Your message has been sent successfully!";
-    // Reset form
-    event.target.reset();
-}
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
